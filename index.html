@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8e8">
+  <title>Animal Jam — Learn About Animals!</title>
+  <style>
+    :root {
+      --ink: #263547;
+      --green: #237a61;
+      --yellow: #ffe28a;
+      --paper: #fffdf7;
+      --muted: #64748b;
+      --shadow: 0 12px 30px rgb(38 53 71 / 10%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 12%, #dff4e7 0 8%, transparent 8.3%),
+        radial-gradient(ellipse at 92% 23%, #ffedb9 0 7%, transparent 7.3%),
+        var(--paper);
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .page { width: min(1120px, 92%); margin: 0 auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+    }
+
+    .logo {
+      color: var(--green);
+      font-size: 1.4rem;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .logo span { color: #ee9d32; }
+
+    .tagline { color: var(--muted); font-size: .95rem; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 24px;
+      min-height: 340px;
+      padding: clamp(24px, 5vw, 56px);
+      overflow: hidden;
+      border: 3px solid white;
+      border-radius: 32px;
+      background: linear-gradient(130deg, #d9f3e5, #fff1bd);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 600px;
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      line-height: 1.02;
+    }
+
+    .hero p { max-width: 510px; font-size: 1.12rem; line-height: 1.6; }
+
+    .play-button, .small-button {
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--green);
+      font-weight: 800;
+      box-shadow: 0 5px 0 #165a47;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .play-button { padding: 14px 22px; font-size: 1.05rem; }
+    .small-button { padding: 10px 16px; }
+    .play-button:hover, .small-button:hover { transform: translateY(-2px); }
+    .play-button:active, .small-button:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #165a47;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 4px solid #f3a83b;
+      outline-offset: 3px;
+    }
+
+    .stage {
+      display: grid;
+      min-height: 230px;
+      place-items: center;
+      border: 4px solid white;
+      border-radius: 28px;
+      background: #bfe7ce;
+      box-shadow: inset 0 -18px 0 rgb(35 122 97 / 10%);
+    }
+
+    .stage-animal {
+      font-size: clamp(7rem, 18vw, 11rem);
+      animation: bob 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .now-playing {
+      flex: 1;
+      min-width: 220px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 40px 0 16px;
+    }
+
+    h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+
+    .search {
+      width: min(100%, 260px);
+      padding: 11px 15px;
+      border: 2px solid #d6e5dc;
+      border-radius: 999px;
+      color: var(--ink);
+      background: white;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter {
+      padding: 9px 14px;
+      border: 2px solid #d6e5dc;
+      border-radius: 999px;
+      color: var(--ink);
+      background: white;
+      font-weight: 700;
+    }
+
+    .filter[aria-pressed="true"] {
+      border-color: var(--green);
+      color: white;
+      background: var(--green);
+    }
+
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 14px;
+      padding-bottom: 48px;
+    }
+
+    .animal-card {
+      display: grid;
+      min-height: 155px;
+      place-items: center;
+      padding: 16px;
+      border: 3px solid white;
+      border-radius: 22px;
+      color: var(--ink);
+      background: var(--card-color, #e5f4ec);
+      box-shadow: var(--shadow);
+      transition: transform .18s;
+    }
+
+    .animal-card:hover { transform: translateY(-5px) rotate(-1deg); }
+    .animal-card[aria-pressed="true"] { outline: 3px solid var(--green); }
+    .animal-emoji { font-size: 3.8rem; }
+    .animal-name { margin-top: 7px; font-weight: 900; }
+
+    .fact-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 36px;
+      padding: 20px;
+      border-radius: 20px;
+      background: #fff1bd;
+      line-height: 1.55;
+    }
+
+    .fact-icon { font-size: 2.5rem; }
+    .fact-box p { margin: 4px 0 0; }
+    footer { padding: 22px 0 34px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 700px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .hero { grid-template-columns: 1fr; }
+      .stage { min-height: 180px; }
+      .section-heading { align-items: stretch; flex-direction: column; }
+      .search { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="logo" href="#" aria-label="Animal Jam home">🐾 Animal <span>Jam</span></a>
+      <div class="tagline">Big songs. Amazing animals. Happy learning!</div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="main-title">
+        <div>
+          <p class="eyebrow">Sing, explore, discover!</p>
+          <h1 id="main-title">The animal world is wonderful!</h1>
+          <p>Meet creatures from all around the world. Pick an animal to hear its name and learn a fun fact!</p>
+          <button class="play-button" id="musicButton" type="button">▶ Play the Animal Song</button>
+        </div>
+        <div class="stage" aria-label="Animal show stage">
+          <div class="stage-animal" id="stageAnimal" aria-hidden="true">🦁</div>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button class="small-button" id="sayButton" type="button">🔊 Say the animal's name</button>
+        <div class="now-playing" id="nowPlaying" aria-live="polite">Ready to explore? Choose an animal!</div>
+      </div>
+
+      <section aria-labelledby="animals-title">
+        <div class="section-heading">
+          <h2 id="animals-title">Meet the animals</h2>
+          <label>
+            <span class="sr-only" hidden>Search animals</span>
+            <input class="search" id="search" type="search" placeholder="🔎 Find an animal..." aria-label="Search animals">
+          </label>
+        </div>
+        <div class="filters" id="filters" aria-label="Filter animals"></div>
+        <div class="animal-grid" id="animalGrid"></div>
+      </section>
+
+      <aside class="fact-box" aria-live="polite">
+        <div class="fact-icon" id="factEmoji" aria-hidden="true">💡</div>
+        <div>
+          <strong id="factTitle">Did you know?</strong>
+          <p id="factText">Choose an animal to discover something special about it.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>Made for curious kids and the grown-ups who learn with them 🌎</footer>
+  </div>
+
+  <script>
+    const animals = [
+      { name: "Lion", emoji: "🦁", group: "Land", color: "#ffe5b4", fact: "A lion's roar can be heard from far away. Lions live in groups called prides." },
+      { name: "Elephant", emoji: "🐘", group: "Land", color: "#e5e9f4", fact: "Elephants use their trunks to smell, drink, and pick things up." },
+      { name: "Giraffe", emoji: "🦒", group: "Land", color: "#fff0bc", fact: "A giraffe's long neck helps it reach leaves high in trees." },
+      { name: "Panda", emoji: "🐼", group: "Land", color: "#e3f2e8", fact: "Giant pandas spend lots of their day eating bamboo." },
+      { name: "Dolphin", emoji: "🐬", group: "Ocean", color: "#d9f1fb", fact: "Dolphins use clicks and whistles to communicate with one another." },
+      { name: "Whale", emoji: "🐳", group: "Ocean", color: "#dce5ff", fact: "Blue whales are the largest animals known to have lived on Earth." },
+      { name: "Turtle", emoji: "🐢", group: "Ocean", color: "#dff2d0", fact: "A sea turtle's strong flippers help it swim through the ocean." },
+      { name: "Octopus", emoji: "🐙", group: "Ocean", color: "#ffe0e8", fact: "An octopus has eight arms and can change color to blend in." },
+      { name: "Parrot", emoji: "🦜", group: "Sky", color: "#e5f4c8", fact: "Many parrots are excellent climbers and use their beaks to help them." },
+      { name: "Owl", emoji: "🦉", group: "Sky", color: "#f4e7d9", fact: "Owls can turn their heads far around to look for sounds and movement." },
+      { name: "Penguin", emoji: "🐧", group: "Sky", color: "#e2eff8", fact: "Penguins are birds that cannot fly, but they are wonderful swimmers." },
+      { name: "Frog", emoji: "🐸", group: "Land", color: "#d9f2d5", fact: "Frogs can absorb water through their skin instead of drinking it." }
+    ];
+
+    const groups = ["All", "Land", "Ocean", "Sky"];
+    let selectedGroup = "All";
+    let selectedAnimal = animals[0];
+    let audioContext;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    const grid = document.getElementById("animalGrid");
+    const filters = document.getElementById("filters");
+    const search = document.getElementById("search");
+
+    function renderFilters() {
+      filters.innerHTML = "";
+      groups.forEach(group => {
+        const button = document.createElement("button");
+        button.className = "filter";
+        button.type = "button";
+        button.textContent = group;
+        button.setAttribute("aria-pressed", String(group === selectedGroup));
+        button.addEventListener("click", () => {
+          selectedGroup = group;
+          renderFilters();
+          renderAnimals();
+        });
+        filters.appendChild(button);
+      });
+    }
+
+    function chooseAnimal(animal) {
+      selectedAnimal = animal;
+      document.getElementById("stageAnimal").textContent = animal.emoji;
+      document.getElementById("nowPlaying").textContent = `${animal.emoji} Let's learn about the ${animal.name.toLowerCase()}!`;
+      document.getElementById("factEmoji").textContent = animal.emoji;
+      document.getElementById("factTitle").textContent = `Amazing ${animal.name} fact!`;
+      document.getElementById("factText").textContent = animal.fact;
+      renderAnimals();
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const speech = new SpeechSynthesisUtterance(animal.name);
+        speech.rate = 0.85;
+        window.speechSynthesis.speak(speech);
+      }
+    }
+
+    function renderAnimals() {
+      const query = search.value.trim().toLowerCase();
+      const visibleAnimals = animals.filter(animal =>
+        (selectedGroup === "All" || animal.group === selectedGroup) &&
+        animal.name.toLowerCase().includes(query)
+      );
+
+      grid.innerHTML = "";
+      if (visibleAnimals.length === 0) {
+        grid.textContent = "No animals found. Try another search!";
+        return;
+      }
+
+      visibleAnimals.forEach(animal => {
+        const card = document.createElement("button");
+        card.className = "animal-card";
+        card.type = "button";
+        card.style.setProperty("--card-color", animal.color);
+        card.setAttribute("aria-pressed", String(animal.name === selectedAnimal.name));
+        card.setAttribute("aria-label", `Learn about the ${animal.name}`);
+        card.innerHTML = `<span class="animal-emoji" aria-hidden="true">${animal.emoji}</span>
+                          <span class="animal-name">${animal.name}</span>`;
+        card.addEventListener("click", () => chooseAnimal(animal));
+        grid.appendChild(card);
+      });
+    }
+
+    function playNote(frequency) {
+      if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.12, audioContext.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.28);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 0.3);
+    }
+
+    const melody = [392, 440, 523, 440, 392, 330, 349, 392];
+
+    document.getElementById("musicButton").addEventListener("click", async event => {
+      const button = event.currentTarget;
+      if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+        button.textContent = "▶ Play the Animal Song";
+        document.getElementById("nowPlaying").textContent = "Song paused. Pick another animal to explore!";
+        return;
+      }
+
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+      await audioContext.resume();
+      button.textContent = "⏸ Pause the Animal Song";
+      document.getElementById("nowPlaying").textContent = "🎵 You're listening to the Animal Song!";
+      playNote(melody[noteIndex++ % melody.length]);
+      musicTimer = setInterval(() => playNote(melody[noteIndex++ % melody.length]), 350);
+    });
+
+    document.getElementById("sayButton").addEventListener("click", () => chooseAnimal(selectedAnimal));
+    search.addEventListener("input", renderAnimals);
+
+    renderFilters();
+    renderAnimals();
+  </script>
+</body>
+</html>
