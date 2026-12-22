@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animal Parade — Sing and Learn!</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #282945;
+      background: #fffaf0;
+      font-family: Arial, sans-serif;
+    }
+    header, main, footer { max-width: 1050px; margin: auto; padding: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 22px; font-weight: bold; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      overflow: hidden;
+      min-height: 340px;
+      border-radius: 25px;
+      background: #fff0d6;
+    }
+    .intro { padding: 36px; }
+    h1 { margin: 0; font-size: clamp(36px, 6vw, 58px); line-height: 1.05; }
+    h1 span { color: #7657c8; }
+    .intro p { color: #69677b; line-height: 1.6; }
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      color: white;
+      background: #ff765e;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(.94); }
+    button:focus-visible { outline: 3px solid #282945; outline-offset: 3px; }
+    .scene {
+      position: relative;
+      display: flex;
+      min-height: 340px;
+      justify-content: space-evenly;
+      align-items: end;
+      padding-bottom: 65px;
+      background: linear-gradient(#d8edff 65%, #b7cf8c 65%);
+      font-size: 85px;
+    }
+    .scene span { animation: bob 2s ease-in-out infinite; }
+    .scene span:nth-child(2) { animation-delay: .3s; }
+    .scene span:nth-child(3) { animation-delay: .6s; }
+    h2 { margin: 40px 0 16px; }
+    .animals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .card {
+      border: 1px solid #eeebdf;
+      border-radius: 18px;
+      padding: 16px;
+      background: white;
+    }
+    .animal {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      border-radius: 20px;
+      background: #e8e2fa;
+      font-size: 48px;
+      transform-origin: bottom center;
+    }
+    .card.moving .animal { animation: wiggle .45s ease-in-out 3; }
+    .card h3 { margin: 12px 0 5px; font-size: 20px; }
+    .card p { margin: 5px 0 12px; color: #77788c; font-size: 14px; }
+    .call { color: #7657c8 !important; font-weight: bold; }
+    .card button { padding: 9px 13px; background: #7657c8; font-size: 13px; }
+    .lyrics {
+      margin-top: 30px;
+      border-radius: 18px;
+      padding: 20px;
+      background: #e8e2fa;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    footer { color: #77788c; text-align: center; font-size: 13px; }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0) scale(1); }
+      25% { transform: rotate(-12deg) scale(1.1); }
+      75% { transform: rotate(12deg) scale(1.1); }
+    }
+    @media (max-width: 650px) {
+      .hero { grid-template-columns: 1fr; }
+      .scene { min-height: 230px; font-size: 70px; }
+      .animals { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 420px) {
+      .animals { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🌈 Animal Parade</div>
+    <span>Sing, move and learn!</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <p>🎵 READY, SET, ROAR!</p>
+        <h1>Meet the animals.<br><span>Make some music.</span></h1>
+        <p>Learn their names, hear their sounds, and discover where they live.</p>
+        <button id="songButton">▶ Play our animal song</button>
+      </div>
+      <div class="scene" aria-label="Animated animals">
+        <span>🐘</span><span>🦒</span><span>🐒</span>
+      </div>
+    </section>
+
+    <h2>Who’s that animal?</h2>
+    <section class="animals" id="animals"></section>
+
+    <div class="lyrics">
+      🎤 <strong>Sing along!</strong><br>
+      Stomp like an elephant, swing like a chimp,<br>
+      Roar like a lion and wiggle your hips!
+    </div>
+  </main>
+
+  <footer>💛 Be kind to animals and the places they live.</footer>
+
+  <script>
+    const animals = [
+      { name: "Lion", icon: "🦁", home: "African savanna", call: "Roar!" },
+      { name: "Elephant", icon: "🐘", home: "African grasslands", call: "Trumpet!" },
+      { name: "Monkey", icon: "🐒", home: "Tropical rainforest", call: "Ooh-ooh, ah-ah!" },
+      { name: "Frog", icon: "🐸", home: "Ponds and wetlands", call: "Ribbit!" },
+      { name: "Whale", icon: "🐳", home: "Open ocean", call: "Whooo!" },
+      { name: "Owl", icon: "🦉", home: "Woodlands", call: "Hoot!" }
+    ];
+
+    const animalArea = document.querySelector("#animals");
+
+    animals.forEach(animal => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="animal" aria-hidden="true">${animal.icon}</div>
+        <h3>${animal.name}</h3>
+        <p>📍 Lives in: ${animal.home}</p>
+        <p class="call">${animal.call}</p>
+        <button type="button">🔊 Hear it!</button>
+      `;
+
+      card.querySelector("button").addEventListener("click", () => {
+        card.classList.remove("moving");
+        void card.offsetWidth;
+        card.classList.add("moving");
+
+        if ("speechSynthesis" in window) {
+          speechSynthesis.cancel();
+          const voice = new SpeechSynthesisUtterance(
+            `The ${animal.name} says ${animal.call}`
+          );
+          voice.rate = 0.85;
+          speechSynthesis.speak(voice);
+        }
+      });
+
+      animalArea.appendChild(card);
+    });
+
+    document.querySelector("#songButton").addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+        const song = new SpeechSynthesisUtterance(
+          "Stomp like an elephant, swing like a chimp, roar like a lion and wiggle your hips!"
+        );
+        song.rate = 0.9;
+        speechSynthesis.speak(song);
+      }
+    });
+  </script>
+</body>
+</html>
