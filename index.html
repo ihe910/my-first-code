@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff8ee" />
+    <title>Word Wonder — learn, play, and discover!</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Word Wonder home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>word<span class="brand-highlight">wonder</span></span>
+        </a>
+        <div class="topbar-actions">
+          <div class="score-pill" aria-label="Your stars">
+            <span aria-hidden="true">⭐</span>
+            <span id="score">0</span>
+            <span class="score-label">stars</span>
+          </div>
+          <button class="music-button" id="music-toggle" type="button" aria-pressed="false">
+            <span id="music-icon" aria-hidden="true">♫</span>
+            <span id="music-label">Play music</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="welcome">
+          <div class="welcome-copy">
+            <p class="eyebrow"><span aria-hidden="true">🌈</span> YOUR HAPPY PLACE TO LEARN</p>
+            <h1>Big fun. <span>Bright words.</span></h1>
+            <p class="welcome-text">Pick a game, use your imagination, and earn shiny stars!</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <span class="sparkle sparkle-one">✦</span>
+            <span class="sparkle sparkle-two">✧</span>
+            <span class="planet">🪐</span>
+            <span class="little-star">⭐</span>
+          </div>
+        </section>
+
+        <nav class="game-tabs" aria-label="Choose a game">
+          <button class="tab active" type="button" data-game="complete" aria-selected="true">
+            <span class="tab-icon">🔤</span><span>Word builder</span>
+          </button>
+          <button class="tab" type="button" data-game="scramble" aria-selected="false">
+            <span class="tab-icon">🧩</span><span>Word jumble</span>
+          </button>
+          <button class="tab" type="button" data-game="colors" aria-selected="false">
+            <span class="tab-icon">🎨</span><span>Color match</span>
+          </button>
+          <button class="tab" type="button" data-game="dictionary" aria-selected="false">
+            <span class="tab-icon">📖</span><span>Little dictionary</span>
+          </button>
+        </nav>
+
+        <section class="game-card" aria-live="polite">
+          <div class="game-heading">
+            <div>
+              <p class="game-kicker" id="game-kicker">GAME 1 · WORD BUILDER</p>
+              <h2 id="game-title">Can you complete the word?</h2>
+            </div>
+            <div class="round-count"><span id="round">1</span><span class="round-divider">/</span><span id="total-rounds">5</span></div>
+          </div>
+          <div class="game-content" id="game-content"></div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+          <div class="game-footer">
+            <button class="text-button" id="hint-button" type="button">💡 Give me a hint</button>
+            <button class="next-button" id="next-button" type="button" hidden>Next game <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="dictionary-card">
+          <div class="dictionary-icon" aria-hidden="true">📚</div>
+          <div>
+            <h2>Curious about a word?</h2>
+            <p>Look it up in the Little Dictionary and discover something new.</p>
+          </div>
+          <button class="dictionary-link" type="button" data-open-dictionary>
+            Explore words <span aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <p class="encouragement"><span aria-hidden="true">💛</span> Every try helps your brain grow. Keep going!</p>
+      </main>
+      <footer>Made for curious minds <span aria-hidden="true">✦</span></footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
